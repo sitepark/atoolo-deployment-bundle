@@ -16,13 +16,20 @@ class Deployer
         private readonly LoggerInterface $logger,
     ) {}
 
-    public function execute(): bool
+    /**
+     * @param array<string, mixed> $context parameters of the caller, passed
+     *     to tasks implementing ContextAwareDeploymentExecutable
+     */
+    public function execute(array $context = []): bool
     {
-
         $successful = true;
         foreach ($this->deploymentTasks as $task) {
             try {
-                $task->execute();
+                if ($task instanceof ContextAwareDeploymentExecutable) {
+                    $task->executeWithContext($context);
+                } else {
+                    $task->execute();
+                }
             } catch (\Throwable $throwable) {
                 $successful = false;
                 $this->logger->warning(
