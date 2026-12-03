@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Atoolo\Deployment\Test\Service;
 
+use Atoolo\Deployment\Service\ContextAwareDeploymentExecutable;
 use Atoolo\Deployment\Service\Deployer;
 use Atoolo\Deployment\Service\DeploymentExecutable;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -37,5 +38,34 @@ class DeployerTest extends TestCase
             ->method('warning');
 
         $this->assertFalse($deployer->execute());
+    }
+
+    public function testContextAwareTaskReceivesContext(): void
+    {
+        $task = $this->createMock(ContextAwareDeploymentExecutable::class);
+        $deployer = new Deployer(
+            [$task],
+            $this->createStub(\Psr\Log\LoggerInterface::class),
+        );
+
+        $task->expects($this->never())->method('execute');
+        $task->expects($this->once())
+            ->method('executeWithContext')
+            ->with(['roots' => ['/a']]);
+
+        $this->assertTrue($deployer->execute(['roots' => ['/a']]));
+    }
+
+    public function testPlainTaskIgnoresContext(): void
+    {
+        $task = $this->createMock(DeploymentExecutable::class);
+        $deployer = new Deployer(
+            [$task],
+            $this->createStub(\Psr\Log\LoggerInterface::class),
+        );
+
+        $task->expects($this->once())->method('execute');
+
+        $this->assertTrue($deployer->execute(['roots' => ['/a']]));
     }
 }

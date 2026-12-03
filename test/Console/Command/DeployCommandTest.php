@@ -36,4 +36,18 @@ class DeployCommandTest extends TestCase
             ->willReturn(true);
         $this->commandTester->execute([]);
     }
+
+    public function testExecutePassesContext(): void
+    {
+        $deployer = $this->createMock(Deployer::class);
+        $deployer
+            ->expects($this->once())
+            ->method('execute')
+            ->with(['root' => ['/a', '/b'], 'flag' => 'x=y'])
+            ->willReturn(true);
+        $tester = new CommandTester(new DeployCommand($deployer));
+        $tester->execute([
+            '--context' => ['root=/a', 'root=/b', 'flag=x=y'],
+        ]);
+    }
 }

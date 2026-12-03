@@ -22,7 +22,7 @@ final class DeployController extends AbstractController
     #[Route('/api/admin/deploy', name: 'atoolo_deployment_deploy')]
     public function deploy(Request $request): Response
     {
-        $successful = $this->deployer->execute();
+        $successful = $this->deployer->execute($this->context($request));
         return new JsonResponse(['success' => $successful]);
     }
 
@@ -32,7 +32,15 @@ final class DeployController extends AbstractController
     #[Route('/api/admin/warm-up', name: 'atoolo_deployment_warmup')]
     public function warmup(Request $request): Response
     {
-        $successful = $this->deployer->execute();
+        $successful = $this->deployer->execute($this->context($request));
         return new JsonResponse(['success' => $successful]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function context(Request $request): array
+    {
+        return [...$request->query->all(), ...$request->request->all()];
     }
 }

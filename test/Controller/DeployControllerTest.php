@@ -25,7 +25,7 @@ class DeployControllerTest extends TestCase
 
     public function testDeploy(): void
     {
-        $request = $this->createMock(Request::class);
+        $request = new Request();
         $this->deployer
             ->expects($this->once())
             ->method('execute')
@@ -35,11 +35,22 @@ class DeployControllerTest extends TestCase
 
     public function testWarmUp(): void
     {
-        $request = $this->createMock(Request::class);
+        $request = new Request();
         $this->deployer
             ->expects($this->once())
             ->method('execute')
             ->willReturn(true);
         $this->controller->warmup($request);
+    }
+
+    public function testDeployPassesContext(): void
+    {
+        $request = new Request(['roots' => ['/a']], ['x' => '1']);
+        $this->deployer
+            ->expects($this->once())
+            ->method('execute')
+            ->with(['roots' => ['/a'], 'x' => '1'])
+            ->willReturn(true);
+        $this->controller->deploy($request);
     }
 }
