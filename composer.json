@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": ">=8.1 <8.6.0",
+        "php": ">=8.1 <8.7.0",
         "symfony/config": "^6.3 || ^7.4.7",
         "symfony/dependency-injection": "^6.3 || ^7.4.7",
         "symfony/framework-bundle": "^6.3 || ^7.4.7",
