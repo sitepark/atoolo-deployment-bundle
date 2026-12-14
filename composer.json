@@ -22,12 +22,15 @@
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
         "ergebnis/composer-normalize": "^2.59.0",
         "infection/infection": "^0.30.3",
-        "overtrue/phplint": "~9.7.1",
+        "overtrue/phplint": "^9.8.3",
         "php-cs-fixer/shim": "^3.95.33",
         "phpcompatibility/php-compatibility": "^9.3.5",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^10.5.64",
         "squizlabs/php_codesniffer": "^3.13.5"
+    },
+    "conflict": {
+        "overtrue/phplint": "9.8.4"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -77,7 +80,7 @@
         ],
         "analyse:compatibilitycheck": "./vendor/bin/phpcs --standard=./phpcs.compatibilitycheck.xml",
         "analyse:phpcsfixer": "php-cs-fixer check --diff --show-progress=dots",
-        "analyse:phplint": "./vendor/bin/phplint",
+        "analyse:phplint": "./vendor/bin/phplint lint --warning -c .phplint.yml --no-interaction --ansi",
         "analyse:phpstan": "phpstan analyse",
         "fix": [
             "@fix:normalize",
